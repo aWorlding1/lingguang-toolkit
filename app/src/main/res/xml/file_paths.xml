@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="shared" path="." />
+    <files-path name="bundles" path="bundles/" />
+    <files-path name="output" path="output/" />
+    <external-files-path name="external" path="." />
+</paths>

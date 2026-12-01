@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UiKit 2.0 spacing grid (v1.8.0): 8dp base. Every screen uses these
+     values so spacing is consistent instead of ad-hoc paddings. -->
+<resources>
+    <dimen name="spacing_xxs">4dp</dimen>
+    <dimen name="spacing_xs">8dp</dimen>
+    <dimen name="spacing_sm">12dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="card_corner">20dp</dimen>
+    <dimen name="card_corner_sm">16dp</dimen>
+    <dimen name="cta_height">56dp</dimen>
+    <dimen name="cta_corner">28dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="icon_size_lg">40dp</dimen>
+    <dimen name="cover_size">72dp</dimen>
+</resources>

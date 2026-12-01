@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Needed to offer the built APK for install (Android 8+). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- v1.2.0: all-files access (P0) — lets the user pick the output
+         folder (default Downloads/灵光打包） and import a local bundle/ZIP
+         from anywhere. Play policy note in README: a Play declaration
+         would be needed if this app were ever published on Play; it is
+         sideloaded, so none is filed. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <!-- v1.2.0: foreground batch service (dataSync) — batch
+         extraction/packaging keeps running with the screen off. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- v1.3.0: author-update notifications (Android 13+ runtime
+         permission — requested when the user enables auto re-check;
+         without it, new apps only show as NEW badges in the app). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- v1.14.0: package visibility (Android 11+) — declare what the
+         app queries so the checks below see real results, not the
+         filtered view:
+         (1) the system WebView package by name, for the compatibility
+         check (its primary path is WebView.getCurrentWebViewPackage();
+         the declaration keeps any direct lookup honest);
+         (2) an intent query for launchable apps, so
+         getInstalledPackages on API 30+ can see installed launchable
+         apps (used by the 已安装 tab). No QUERY_ALL_PACKAGES. -->
+    <queries>
+        <package android:name="com.google.android.webview" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LingguangToolkit"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Open a Lingguang share link sent from another app. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="www.lingguang.com" android:pathPrefix="/share/" />
+            </intent-filter>
+            <!-- v1.3.0: Drive OAuth redirect — the browser hands the auth
+                 code back via this custom scheme; MainActivity handles it
+                 in handleIncomingIntent. Exported=true is required for
+                 the browser to deliver it. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.lingguang.toolkit" android:host="oauth2redirect" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".DriveSyncActivity"
+            android:exported="false"
+            android:label="云同步" />
+        <activity
+            android:name=".PreviewActivity"
+            android:exported="false"
+            android:label="预览" />
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false"
+            android:label="作者主页" />
+        <activity
+            android:name=".BatchActivity"
+            android:exported="false"
+            android:label="批量粘贴" />
+        <activity
+            android:name=".LibraryActivity"
+            android:exported="false"
+            android:label="素材库" />
+        <activity
+            android:name=".TutorialActivity"
+            android:exported="false"
+            android:label="入门教程" />
+        <activity
+            android:name=".FaqActivity"
+            android:exported="false"
+            android:label="常见问题" />
+        <activity
+            android:name=".CompatibilityActivity"
+            android:exported="false"
+            android:label="兼容性检查" />
+        <activity
+            android:name=".AutoCheckActivity"
+            android:exported="false"
+            android:label="自动检查" />
+        <activity
+            android:name=".SelfCheckActivity"
+            android:exported="false"
+            android:label="自检" />
+        <activity
+            android:name=".JobLogActivity"
+            android:exported="false"
+            android:label="任务日志" />
+        <activity
+            android:name=".ScheduledBatchLogActivity"
+            android:exported="false"
+            android:label="定时批量运行记录" />
+        <service
+            android:name=".BatchService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <receiver
+            android:name=".ToolkitWidget"
+            android:exported="false"
+            android:label="灵光打包">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+        <!-- v1.9.0: failure-alert notification actions ("知道了" /
+             "稍后提醒") — explicit PendingIntents from
+             ScheduledBatchNotifier, no intent-filter needed. -->
+        <receiver
+            android:name=".FailureAlertReceiver"
+            android:exported="false" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.lingguang.toolkit.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

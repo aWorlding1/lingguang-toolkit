@@ -1,0 +1,66 @@
+{
+  "threads": 8,
+  "stats": {
+    "downloaded": 21,
+    "downloaded_bytes": 6940697,
+    "skipped": 0,
+    "skipped_bytes": 0
+  },
+  "new_urls_by_pattern": {
+    "css_url": 10,
+    "abs_url": 4,
+    "noext_url": 10,
+    "import_meta_url": 1,
+    "quoted_asset": 1
+  },
+  "sniffed": {
+    "https://mdn.alipayobjects.com/huamei_mrdrkc/afts/img/MyIgSqfeBVMAAAAAQEAAAAgADnRDAQFr/original": "assets/MyIgSqfeBVMAAAAAQEAAAAgADnRDAQFr.svg"
+  },
+  "sniff_failed": [
+    {
+      "url": "http://www.w3.org/1998/Math/MathML",
+      "reason": "unknown content type (not PNG/JPEG/MP3/etc.)",
+      "suggested": "MathML"
+    },
+    {
+      "url": "http://www.w3.org/1999/xhtml",
+      "reason": "download failed",
+      "suggested": "xhtml"
+    },
+    {
+      "url": "http://www.w3.org/1999/xlink",
+      "reason": "download failed",
+      "suggested": "xlink"
+    },
+    {
+      "url": "http://www.w3.org/2000/svg",
+      "reason": "download failed",
+      "suggested": "svg"
+    },
+    {
+      "url": "http://www.w3.org/XML/1998/namespace",
+      "reason": "unknown content type (not PNG/JPEG/MP3/etc.)",
+      "suggested": "namespace"
+    },
+    {
+      "url": "https://reactjs.org/docs/error-decoder.html?invariant=",
+      "reason": "unknown content type (not PNG/JPEG/MP3/etc.)",
+      "suggested": "error-decoder.html"
+    },
+    {
+      "url": "https://render.lingguangcontent.com/p/lingguang/mock-scan/index.html",
+      "reason": "unknown content type (not PNG/JPEG/MP3/etc.)",
+      "suggested": "index.html"
+    },
+    {
+      "url": "https://webapi.amap.com/loca?v=",
+      "reason": "unknown content type (not PNG/JPEG/MP3/etc.)",
+      "suggested": "loca"
+    },
+    {
+      "url": "https://webapi.amap.com/maps?callback=___onAPILoaded&v=",
+      "reason": "unknown content type (not PNG/JPEG/MP3/etc.)",
+      "suggested": "maps"
+    }
+  ]
+}

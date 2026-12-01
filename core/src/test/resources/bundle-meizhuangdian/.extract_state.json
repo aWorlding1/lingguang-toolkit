@@ -1,0 +1,82 @@
+{
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons.css": {
+  "dest": "material-icons.css",
+  "size": 3314
+ },
+ "https://render.lingguangobjects.com/p/yuyan/200031800053925607/assets/index-Dh16GA6i.css": {
+  "dest": "assets/index-Dh16GA6i.css",
+  "size": 98031
+ },
+ "https://render.lingguangobjects.com/p/yuyan/200031800053925607/base.js": {
+  "dest": "base.js",
+  "size": 172948
+ },
+ "https://render.lingguangobjects.com/p/yuyan/200031800053925607/assets/index-zZSfa9OP.js": {
+  "dest": "assets/index-zZSfa9OP.js",
+  "size": 502896
+ },
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons-sharp.woff": {
+  "dest": "material-icons-sharp.woff",
+  "size": 156236
+ },
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons-round.woff": {
+  "dest": "material-icons-round.woff",
+  "size": 206260
+ },
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons-sharp.woff2": {
+  "dest": "material-icons-sharp.woff2",
+  "size": 135984
+ },
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons-outlined.woff2": {
+  "dest": "material-icons-outlined.woff2",
+  "size": 155276
+ },
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons-two-tone.woff": {
+  "dest": "material-icons-two-tone.woff",
+  "size": 339600
+ },
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons-two-tone.woff2": {
+  "dest": "material-icons-two-tone.woff2",
+  "size": 215704
+ },
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons-outlined.woff": {
+  "dest": "material-icons-outlined.woff",
+  "size": 182028
+ },
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons-round.woff2": {
+  "dest": "material-icons-round.woff2",
+  "size": 173620
+ },
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180034745799/assets/image.jpg": {
+  "dest": "image.jpg",
+  "size": 48642
+ },
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons.woff": {
+  "dest": "material-icons.woff",
+  "size": 164912
+ },
+ "https://gw.alipayobjects.com/render/p/yuyan/180023180003946312/material-icons.woff2": {
+  "dest": "material-icons.woff2",
+  "size": 128352
+ },
+ "https://webapi.amap.com/loader.js": {
+  "dest": "loader.js",
+  "size": 5268
+ },
+ "https://mdn.alipayobjects.com/asap_serivce/uri/file/as/yequ.hexin.mp3": {
+  "dest": "yequ.hexin.mp3",
+  "size": 3630591
+ },
+ "https://render.lingguangobjects.com/p/yuyan/200031800053925607/assets/resource_44911a10-Dff2j0m_.jpg": {
+  "dest": "assets/resource_44911a10-Dff2j0m_.jpg",
+  "size": 524523
+ },
+ "https://rawcdn.githack.com/pmndrs/drei-assets/9225a9f1fbd449d9411125c2f419b843d0308c9f/cloud.png": {
+  "dest": "cloud.png",
+  "size": 92279
+ },
+ "https://mdn.alipayobjects.com/huamei_mrdrkc/afts/img/MyIgSqfeBVMAAAAAQEAAAAgADnRDAQFr/original": {
+  "dest": "assets/MyIgSqfeBVMAAAAAQEAAAAgADnRDAQFr.svg",
+  "size": 4211
+ }
+}

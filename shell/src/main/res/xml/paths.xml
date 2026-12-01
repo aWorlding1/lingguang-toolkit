@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same FileProvider paths as the old binary template: one external
+     path, no sub-path restriction. -->
+<paths>
+    <external-path name="name" />
+</paths>

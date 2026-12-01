@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UiKit 2.0 design system (v1.8.0) — one place for the whole app's
+     look. Screens use these styles (XML) or the UiKit.kt helpers
+     (programmatic UI) so cards, buttons, chips and type look the same
+     everywhere, in light and dark mode.
+     Type scale: display 28 bold / headline 22 bold / title 17 bold /
+     section 15 bold / body 14 / label 12. Spacing: 8dp grid. -->
+<resources>
+    <!-- Typography -->
+    <style name="TextAppearance.Toolkit.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.Toolkit.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.Toolkit.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.Toolkit.Section" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.Toolkit.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:lineSpacingMultiplier">1.35</item>
+    </style>
+    <style name="TextAppearance.Toolkit.Label" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Cards: 20dp corners, real elevation, surface color (dark-aware). -->
+    <style name="Widget.Toolkit.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">@dimen/card_corner</item>
+        <item name="cardElevation">2dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+    </style>
+    <style name="Widget.Toolkit.Card.TintedViolet" parent="Widget.Toolkit.Card">
+        <item name="cardBackgroundColor">?attr/colorPrimaryContainer</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+    <style name="Widget.Toolkit.Card.TintedGold" parent="Widget.Toolkit.Card">
+        <item name="cardBackgroundColor">?attr/colorSecondaryContainer</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+    <style name="Widget.Toolkit.Card.Outlined" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">@dimen/card_corner_sm</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+    </style>
+
+    <!-- Buttons: the hero CTA is a 56dp filled pill; tonal/outline for the rest. -->
+    <style name="Widget.Toolkit.Button.Cta" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/cta_height</item>
+        <item name="cornerRadius">@dimen/cta_corner</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+    <style name="Widget.Toolkit.Button.Filled" parent="Widget.Material3.Button">
+        <item name="cornerRadius">20dp</item>
+    </style>
+    <style name="Widget.Toolkit.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="cornerRadius">20dp</item>
+    </style>
+    <style name="Widget.Toolkit.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">20dp</item>
+    </style>
+    <style name="Widget.Toolkit.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="cornerRadius">20dp</item>
+    </style>
+
+    <!-- Chips: single-choice (targetSdk / orientation / concurrency).
+         (M3 has no Widget.Material3.Chip.Choice — Filter is the
+         single-select chip style; ChipGroup singleSelection makes
+         it behave as a choice group.) -->
+    <style name="Widget.Toolkit.Chip.Choice" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">18dp</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- App bar + bottom nav. -->
+    <style name="Widget.Toolkit.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.Toolkit.Title</item>
+    </style>
+
+    <!-- Rounded cover thumbnails (flat name: AAPT resolves dotted
+         style names hierarchically, so a dotted name would need the
+         whole chain to exist). -->
+    <style name="ToolkitRounded12">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+</resources>

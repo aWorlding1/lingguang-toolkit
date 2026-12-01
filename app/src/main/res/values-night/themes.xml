@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark theme (v1.9.0) — the light theme lives in values/themes.xml.
+     The 1.9.0 dark-mode contrast audit found ONE real failure: the
+     light theme sets colorOnPrimary to white, which is correct on the
+     light primary #6D28D9 (7.10:1) but in dark mode the primary
+     becomes #A78BFA and white text on it is only 2.72:1 — every
+     filled button and the hero CTA were unreadable in dark mode.
+     Dark M3 puts DARK text on the light dark-theme primary, so the
+     night theme overrides colorOnPrimary to #2E1065 (5.60:1).
+     colorOnSecondary gets the same treatment (#FFFBEB on #FBBF24 is
+     1.61:1; #3D2A00 on #FBBF24 is 8.22:1) — no component currently
+     renders onSecondary text on a secondary background, but the
+     override makes the pair safe if one ever does. Everything else
+     is inherited from the light theme (the color*Container pairs
+     resolve through values-night/colors.xml, which the audit
+     verified: all status chips ≥ 4.51:1 in both themes, body text
+     13.71–17.13:1). See README "Status — v1.9.0" for the full table. -->
+<resources>
+    <style name="Theme.LingguangToolkit" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/violet_primary</item>
+        <item name="colorOnPrimary">#2E1065</item>
+        <item name="colorPrimaryContainer">@color/violet_container</item>
+        <item name="colorOnPrimaryContainer">@color/violet_on_container</item>
+        <item name="colorSecondary">@color/gold_secondary</item>
+        <item name="colorOnSecondary">#3D2A00</item>
+        <item name="colorSecondaryContainer">@color/gold_container</item>
+        <item name="colorOnSecondaryContainer">@color/gold_on_container</item>
+        <item name="colorTertiary">@color/gold_bright</item>
+        <item name="android:windowBackground">@color/app_background</item>
+        <item name="colorSurface">@color/app_surface</item>
+    </style>
+</resources>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html data-framework="react" data-version="12" data-localstorage-bridge="kv-v1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>自检样例 - 灵光闪应用</title>
+<script>window.injectInfo = { env: "PROD" };</script>
+<script>window.publicPath = "./";</script>
+<script id="app-manifest" type="application/json">
+{"navigationBar":{"visible":false,"title":"自检样例","backgroundColor":"#FFFFFF","foregroundColor":"#000000"},"localStorage":true}
+</script>
+<base href="./">
+<link href="material-icons.css" rel="stylesheet" crossorigin="anonymous">
+<script defer src="base.js"></script>
+<script type="module" crossorigin src="./assets/index-a1b2c3d4.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-a1b2c3d4.css">
+</head>
+<body>
+<div id="root"></div>
+<h1>自检样例</h1>
+<p>这是灵光打包「自检」用的样例应用：它只证明本机的提取→打包→签名→对齐→安装会话链路能走通，不联网、不装任何东西。</p>
+<p id="status">等待脚本运行…</p>
+</body>
+</html>

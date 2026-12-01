@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">灵光打包</string>
+    <string name="subtitle_app">灵光闪应用 → ZIP 源码 → APK</string>
+    <!-- v1.8.0 bottom navigation -->
+    <string name="nav_home">首页</string>
+    <string name="nav_library">素材库</string>
+    <string name="nav_installed">已安装</string>
+    <string name="nav_sync">同步</string>
+    <string name="hero_title">把灵光闪应用变成手机 App</string>
+    <string name="hero_subtitle">粘贴分享链接，一键提取成 ZIP 源码、打包成 APK，本机离线完成。</string>
+    <string name="empty_history">还没有提取过应用</string>
+    <string name="empty_history_hint">粘贴一个灵光分享链接，点「提取并打包」，它会出现在这里。</string>
+    <string name="empty_queue">暂无任务</string>
+    <string name="label_output_access">输出与权限</string>
+    <string name="label_tools">工具</string>
+    <string name="card_extract_title">提取成 ZIP 源码</string>
+    <string name="card_extract_desc">粘贴链接，一键提取</string>
+    <string name="card_package_title">打包成 APK</string>
+    <string name="card_package_desc">本机打包，签名安装</string>
+    <string name="hint_link">粘贴灵光分享链接、作者主页链接，或整段分享文字</string>
+    <string name="btn_extract">提取成 ZIP</string>
+    <string name="btn_paste">粘贴</string>
+    <string name="btn_extract_all">全部提取</string>
+    <string name="btn_extract_item">提取</string>
+    <string name="btn_package">打包成 APK</string>
+    <string name="btn_share_zip">分享 ZIP 源码</string>
+    <string name="btn_install">安装 APK</string>
+    <string name="btn_share_apk">分享 APK</string>
+    <string name="btn_preview">预览</string>
+    <string name="label_package">包名</string>
+    <string name="label_version">版本</string>
+    <string name="title_history">最近提取</string>
+    <string name="chip_clipboard">剪贴板有灵光链接，点击粘贴并识别</string>
+    <string name="status_extracting">正在提取…</string>
+    <string name="status_exporting_zip">正在导出 ZIP 源码…</string>
+    <string name="status_packaging">正在打包…</string>
+    <string name="status_fetching_profile">正在拉取作者主页…</string>
+    <string name="status_extract_all">正在全部提取（%1$d/%2$d）…</string>
+    <string name="item_status_done">已提取，点击卡片查看</string>
+    <string name="item_status_extracting">提取中…</string>
+    <string name="item_status_failed">提取失败：%1$s</string>
+    <string name="toast_no_link">先粘贴一个灵光分享链接</string>
+    <string name="toast_history_gone">这个 bundle 已经不在了，重新提取一次吧</string>
+    <string name="toast_clipboard_empty">剪贴板里没有内容</string>
+    <string name="toast_identified">已识别：%1$s</string>
+
+    <!-- v1.2.0: dual mode -->
+    <string name="mode_simple">简便</string>
+    <string name="mode_pro">专业</string>
+    <string name="btn_tutorial">入门教程</string>
+    <string name="btn_faq">常见问题</string>
+    <string name="btn_compat">兼容性检查</string>
+    <string name="btn_selfcheck">自检</string>
+    <string name="hint_try_pro">你是批量做应用的？试试专业模式，一次处理几十个。</string>
+    <string name="btn_try_pro">试试专业模式</string>
+
+    <!-- v1.2.0: one-tap combined flow -->
+    <string name="btn_extract_package">提取并打包</string>
+
+    <!-- v1.12.0: multi-link batch screen -->
+    <string name="batch_paste">批量粘贴多个链接</string>
+
+    <!-- v1.2.0: pro card -->
+    <string name="pro_title">专业模式</string>
+    <string name="label_target">打包 targetSdk（默认 28，兼容性最好）</string>
+    <string name="label_orientation">打包方向</string>
+    <string name="orientation_portrait">竖屏</string>
+    <string name="orientation_landscape">横屏</string>
+    <string name="btn_preset">预设</string>
+    <string name="btn_preset_with_name">预设：%1$s</string>
+    <string name="btn_save_preset">保存为预设</string>
+    <string name="label_concurrency">下载并发数</string>
+    <string name="btn_custom_icon">自定义图标</string>
+    <string name="custom_icon_none">未选（用封面图）</string>
+    <string name="btn_output_folder">输出文件夹</string>
+    <string name="btn_all_files">授予全部文件访问</string>
+    <string name="btn_library">素材库</string>
+    <string name="btn_profile">作者主页</string>
+    <!-- v1.3.0 -->
+    <string name="btn_drive_sync">云同步（Google Drive）</string>
+    <string name="recheck_title">关注作者自动检查</string>
+    <string name="recheck_enable">关注的作者有新应用时提醒我</string>
+    <string name="recheck_interval_default">每小时</string>
+    <string name="recheck_manage_authors">管理关注的作者</string>
+
+    <!-- v1.4.0: scheduled nightly batch -->
+    <string name="scheduled_batch_title">定时批量（每天自动检查 + 打包）</string>
+    <string name="scheduled_batch_enable">每天定时检查关注的作者，有新应用就提取并打包</string>
+    <string name="scheduled_batch_time_default">每天 02:00</string>
+    <string name="scheduled_batch_unmetered_only">仅在非计量网络（Wi-Fi）下运行</string>
+    <!-- v1.5.0: charging constraint + run now + run log -->
+    <string name="scheduled_batch_require_charging">仅 Wi-Fi 且充电时运行</string>
+    <string name="scheduled_batch_run_now">立即运行</string>
+    <string name="scheduled_batch_view_logs">查看运行记录</string>
+    <!-- v1.6.0: proactive update prompts -->
+    <string name="update_prompts_enable">有可更新的已安装应用时推送提醒（关掉后只在“已安装”页显示数量）</string>
+    <!-- v1.7.0: retry failed authors first at the next scheduled run (opt-in, off by default) -->
+    <string name="scheduled_batch_retry_failed_first">下次定时运行时，先重试上次失败的作者（只重试临时性失败；永久性失败不重试，默认关）</string>
+    <!-- v1.9.0: failure-alert threshold (global, default 3) -->
+    <string name="failure_alert_threshold_default">失败提醒：连续失败 3 次时提醒</string>
+
+    <!-- v1.2.0: batch queue -->
+    <string name="title_queue">批量队列</string>
+    <string name="btn_pause_all">全部暂停</string>
+    <string name="btn_resume_all">全部继续</string>
+</resources>

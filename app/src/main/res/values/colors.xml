@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material 3 palette for 灵光打包 (v1.1.0) — violet + gold, matching the
+     launcher icon (golden box + light burst on deep violet). Light theme.
+     v1.8.0 (UiKit 2.0): primary moved to the #7C3AED family; semantic
+     status colors added so success/warning/error look the same on
+     every screen (and have dark variants in values-night). -->
+<resources>
+    <color name="violet_primary">#6D28D9</color>
+    <color name="violet_primary_dark">#4A148C</color>
+    <color name="violet_container">#E9D5FF</color>
+    <color name="violet_on_container">#2E1065</color>
+    <color name="gold_secondary">#B97E0B</color>
+    <color name="gold_bright">#F2A007</color>
+    <color name="gold_container">#FFF3D6</color>
+    <color name="gold_on_container">#4A2F00</color>
+    <color name="app_background">#F7F4FC</color>
+    <color name="app_surface">#FFFFFF</color>
+    <!-- UiKit 2.0 status colors (light). -->
+    <color name="status_success">#15803D</color>
+    <color name="status_success_bg">#DCFCE7</color>
+    <color name="status_warning">#B45309</color>
+    <color name="status_warning_bg">#FEF3C7</color>
+    <color name="status_error">#B91C1C</color>
+    <color name="status_error_bg">#FEE2E2</color>
+    <color name="status_info">#1D4ED8</color>
+    <color name="status_info_bg">#DBEAFE</color>
+</resources>

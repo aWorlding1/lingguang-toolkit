@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Player shell manifest (v1.12.0, source-built; see docs/shell-spec.md).
+     Deliberately mirrors the old binary template's manifest, minus the
+     parts the packager or the new shell own now:
+       - android:label is a LITERAL string: ApkPackager rewrites it with
+         an AXML setString, which throws on a @string reference.
+       - NO screenOrientation: ApkPackager sets it at package time.
+       - NO whole/level/serve/sign meta-data: their runtime effects are
+         folded into PlayerActivity (fullscreen always on, orientation
+         from the AXML attribute).
+       - Exactly the 4 permissions ApkPackager keeps; the permission
+         strip is a no-op on this manifest.
+       - resources.arsc package is com.template.lingguang (no .atrbfac
+         quirk — that was an apktool-rebuild artifact of the old
+         template). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:allowBackup="true"
+        android:enableOnBackInvokedCallback="${enableOnBackInvokedCallback}"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/icon"
+        android:label="项目模板"
+        android:resizeableActivity="true"
+        android:roundIcon="@mipmap/icon"
+        android:theme="@android:style/Theme.NoTitleBar"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name="com.template.lingguang.PlayerActivity"
+            android:configChanges="keyboard|keyboardHidden|layoutDirection|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:supportsPictureInPicture="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:scheme="scheme" />
+            </intent-filter>
+        </activity>
+
+        <meta-data
+            android:name="android.max_aspect"
+            android:value="4.0" />
+
+        <receiver
+            android:name="com.template.lingguang.DownloadReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.DOWNLOAD_COMPLETE" />
+                <action android:name="android.intent.action.DOWNLOAD_NOTIFICATION_CLICKED" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.template.lingguang.fileProvider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/paths" />
+        </provider>
+    </application>
+
+    <uses-feature
+        android:name="android.software.webview"
+        android:required="true" />
+</manifest>
