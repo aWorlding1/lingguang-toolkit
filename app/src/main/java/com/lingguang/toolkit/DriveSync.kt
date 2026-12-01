@@ -42,7 +42,7 @@ import okio.buffer
  *   com.lingguang.toolkit + the install's SHA-1) and pasted into the
  *   app — the app never hardcodes any account, client ID, or folder.
  *   Without that one-time setup the sync screen says so and the
- *   local backup ZIP (LibraryActivity) still works.
+ *   local backup ZIP still works.
  * - Scope is drive.file: the app only ever sees files it created
  *   itself (its backup folder + the backup ZIP inside it).
  * - Tokens live in EncryptedSharedPreferences; the backup folder is

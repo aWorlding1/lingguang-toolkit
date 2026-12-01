@@ -192,21 +192,13 @@ class DriveSyncActivity : AppCompatActivity() {
         }
     }
 
-    /** Bottom-tab navigation, mirroring the old
-     * UiKit.wireBottomNav behaviour: Home/Library/Installed leave
-     * this Activity, Sync stays. (The LibraryActivity intent +
-     * EXTRA_OPEN_INSTALLED_TAB here match wireBottomNav exactly.) */
+    /** Bottom-tab navigation: Home leaves this Activity, Sync stays.
+     * (v1.16.0: Library / Installed tabs removed.) */
     private fun onTabSelected(tab: MainTab) {
         when (tab) {
             MainTab.Home -> startActivity(
                 Intent(this, MainActivity::class.java).apply {
                     addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                },
-            )
-            MainTab.Library -> startActivity(Intent(this, LibraryActivity::class.java))
-            MainTab.Installed -> startActivity(
-                Intent(this, LibraryActivity::class.java).apply {
-                    putExtra(LibraryActivity.EXTRA_OPEN_INSTALLED_TAB, true)
                 },
             )
             MainTab.Sync -> Unit

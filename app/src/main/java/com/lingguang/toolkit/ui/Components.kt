@@ -12,11 +12,9 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Error
-import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.*
@@ -74,12 +72,10 @@ fun OverflowMenu(items: List<Pair<String, () -> Unit>>) {
     }
 }
 
-/* ───────────── 底部四个标签 ───────────── */
+/* ───────────── 底部两个标签（v1.16.0：素材库 / 已安装已裁掉） ───────────── */
 
 enum class MainTab(val label: String, val icon: ImageVector) {
     Home("首页", Icons.Rounded.Home),
-    Library("素材库", Icons.Rounded.Folder),
-    Installed("已安装", Icons.Rounded.PhoneAndroid),
     Sync("同步", Icons.Rounded.Sync),
 }
 

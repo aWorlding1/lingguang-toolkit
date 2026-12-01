@@ -48,8 +48,7 @@ object UpdatePromptNotifier {
                     .apply { description = "已安装的应用有新 bundle 可更新时提醒" },
             )
         }
-        val intent = Intent(context, LibraryActivity::class.java).apply {
-            putExtra(LibraryActivity.EXTRA_OPEN_INSTALLED_TAB, true)
+        val intent = Intent(context, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         val pending = PendingIntent.getActivity(
@@ -59,7 +58,7 @@ object UpdatePromptNotifier {
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_download)
             .setContentTitle("$installed 个应用可更新")
-            .setContentText("点开查看可更新的应用并一键更新安装")
+            .setContentText("点开回到首页，重新提取打包即可更新")
             .setContentIntent(pending)
             .setAutoCancel(true)
             .build()

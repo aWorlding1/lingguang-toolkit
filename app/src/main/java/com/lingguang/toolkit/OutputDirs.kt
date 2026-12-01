@@ -12,7 +12,8 @@ import java.io.File
 
 /**
  * Output folders (v1.2.0, P0): every ZIP/APK the app produces goes to
- * the user-chosen folder and is listed in the app (LibraryActivity).
+ * the user-chosen folder (v1.16.0: the Library tab that listed them
+ * was removed; outputs are reached via the system file manager).
  *
  * Choices (AppSettings):
  *  - PRIVATE (default): <files>/output — always works, no permission.
@@ -75,8 +76,7 @@ object OutputDirs {
      * the all-files grant, Downloads/灵光打包 is unreadable through
      * File, but the app's OWN files are still visible via
      * MediaStore.Downloads (RELATIVE_PATH "Download/灵光打包/").
-     * Returns OutputFiles addressed by content Uri (open/share/delete
-     * already go through the Uri path in LibraryActivity).
+     * Returns OutputFiles addressed by content Uri.
      */
     private fun listViaMediaStore(context: Context): List<OutputFile> {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return emptyList()

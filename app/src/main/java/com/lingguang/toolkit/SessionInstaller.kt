@@ -23,9 +23,11 @@ import java.io.File
  *
  * Flow: create a session → stream the APK bytes in → commit with an
  * IntentSender to [ACTION_INSTALL_RESULT]. The caller registers
- * [InstallResultReceiver] (dynamic receiver in LibraryActivity) and
- * passes the session id through; [parseResult] turns the callback
- * intent into an [Outcome]. If session creation or the commit throws
+ * [InstallResultReceiver] (dynamic receiver; v1.16.0 removed the
+ * LibraryActivity that used to host it, so install() is currently
+ * uncalled) and passes the session id through; [parseResult] turns
+ * the callback intent into an [Outcome]. If session creation or the
+ * commit throws
  * (e.g. the device blocks sessions), [install] returns
  * [Outcome.FallbackNeeded] with the exact cause and the caller falls
  * back to the old ACTION_VIEW intent instead of failing the install.

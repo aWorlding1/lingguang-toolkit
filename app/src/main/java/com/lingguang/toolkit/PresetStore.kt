@@ -36,7 +36,11 @@ object PresetStore {
         // built-in gallery (v1.4.0) when no user preset has that name.
         return presets.firstOrNull { it.name == name }
             ?: name?.let { com.lingguang.toolkit.core.jobs.PresetGallery.findByName(it)?.preset }
-            ?: presets.firstOrNull() ?: PackagingPreset.DEFAULTS.first()
+            // Empty store (e.g. a saved name with no presets at all):
+            // presets.first() throws NoSuchElementException — fall back
+            // to the built-in default instead of crashing on launch.
+            ?: presets.firstOrNull()
+            ?: PackagingPreset.DEFAULTS.first()
     }
 
     fun addOrReplace(context: Context, preset: PackagingPreset) {

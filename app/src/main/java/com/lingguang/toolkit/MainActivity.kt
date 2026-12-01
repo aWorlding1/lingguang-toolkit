@@ -178,13 +178,6 @@ class MainActivity : AppCompatActivity() {
                     onSelect = { tab ->
                         when (tab) {
                             MainTab.Home -> { /* already here */ }
-                            MainTab.Library -> startActivity(
-                                Intent(this@MainActivity, LibraryActivity::class.java),
-                            )
-                            MainTab.Installed -> startActivity(
-                                Intent(this@MainActivity, LibraryActivity::class.java)
-                                    .putExtra(LibraryActivity.EXTRA_OPEN_INSTALLED_TAB, true),
-                            )
                             MainTab.Sync -> startActivity(
                                 Intent(this@MainActivity, DriveSyncActivity::class.java),
                             )
@@ -1478,7 +1471,9 @@ class MainActivity : AppCompatActivity() {
         val meta = currentMeta ?: return
         // v1.12.0: publishing the ZIP goes to the chosen output folder —
         // gate on the grant first.
-        // v1.14.0: no UI entry (ZIP export lives in the Library now);
+        // v1.14.0: no UI entry (ZIP export lived in the Library);
+        // v1.16.0: the Library tab was removed, so this handler is
+        // currently uncalled — ZIP export has no UI entry at all.
         // kept as-is minus the old setBusy calls (no home buttons to
         // disable from here — busy only tracks the foreground
         // extract/package flows).

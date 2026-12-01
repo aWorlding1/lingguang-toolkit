@@ -14,29 +14,60 @@ Lingguang （灵光） flash apps:
 
 No apktool, no aapt, no server: everything runs on the phone.
 
-## Status — v1.14.1-clean (Track B base, 2026-12-01)
+## Status — v1.16.0 (2026-12-01)
 
-**This tree is the tabs-kept base for the feature line — NOT a
-release.** It is v1.14.0 + the one 1.14.1 change that is safe to
-keep (PresetStore empty-store guard: `presets.first()` →
-`firstOrNull() ?: PackagingPreset.DEFAULTS.first()`), versioned
-16 / 1.14.1. It is the cleaned form of the other AI's
-`lingguang-service-app-1.14.1-src.zip`: the Library and Installed
-tabs are INTACT here, and the blocked parts of 1.14.1 are NOT in
-this tree — no exit-log recorder (`CrashLog.kt`), no clipboard
-crash-log viewer, no "上次闪退了" banner, no `enableEdgeToEdge`
-in LibraryActivity, no OutputDirs SAF `runCatching` guard.
+**Delete the Library and Installed tabs.** On 2026-12-01 07:41 the
+user ordered the two tabs cut: the 1.14.1 source still did not fix
+their exits, so the feature is removed instead of fixed. This is a
+one-off branch, NOT the feature line — per the user's 07:51 split,
+the feature line keeps the tabs (v1.17.0+, base = v1.14.0 +
+PresetStore guard) and the tab-exit fix goes to her other AI.
 
-**Fork (user 2026-12-01): two lines in parallel.** Track A is
-v1.16.0 (tabs deleted, delivered 2026-12-01) → next v1.17.0.
-Track B is THIS tree → next feature version 1.14.2 (NOT 1.17.0,
-to avoid colliding with Track A). The feature items live in
-`docs/next-features-prompt-pack.md` (F1–F42 + roadmap); the pack's
-roadmap rows are written for the v1.17.0 numbering — on Track B,
-read them as the same order, one version number behind (F1–F6 +
-F31 + F33 first, then F7–F12, …). Do NOT use the v1.16.0 tree as
-Track B's base (its tabs are deleted; F4/F15/F16 have nothing to
-attach to).
+Base = the v1.14.0 tree + the one 1.14.1 change kept (PresetStore
+empty-store guard: `presets.first()` → `firstOrNull() ?:
+PackagingPreset.DEFAULTS.first()`). Everything else from 1.14.1 was
+dropped after a full diff (7 changed files + 1 added): the exit-log
+recorder (`CrashLog.kt` + `LingguangApp` manifest entry), the
+clipboard read + crash-log viewer in MainActivity, the "上次闪退了"
+banner in HomeScreen, the `enableEdgeToEdge()` status-bar change in
+LibraryActivity, and the OutputDirs SAF `runCatching` guard (tied to
+the tab exit). None of those are in this version.
+
+- **Deleted:** `LibraryActivity.kt` (1,493 lines) and
+  `ui/LibraryScreens.kt`; the Library/Installed entries in
+  `MainTab` (bottom bar now Home + Sync only); their branches in
+  MainActivity and DriveSyncActivity; the `.LibraryActivity`
+  manifest entry. The update notification intent now points at
+  MainActivity ("点开回到首页，重新提取打包即可更新").
+  Stale comments fixed in OutputDirs, DriveSync,
+  SessionInstaller (its `install()` is now uncalled dead code),
+  core MetaJson.
+- **Kept/moved:** the data layer is untouched
+  (BundleLibrary/UpdateFlow/OutputDirs still serve
+  BatchService/PreviewActivity/ProfileActivity/MainActivity).
+  `InstallWatchdog` (the v1.11.0 pure liveness guard) lived at the
+  bottom of the deleted LibraryActivity — moved out unchanged to
+  its own file so InstallWatchdogTest still proves it.
+- **Cost, stated plainly:** there is no in-app Library or
+  Installed view anymore. Extracted bundles and packaged APKs
+  still land in Downloads/灵光打包 and are reached through the
+  system file manager. The Library share action (ZIP export) has
+  no UI entry at all now — "只提取为 ZIP 源码" still saves a
+  bundle dir; the ZIP comes from the file manager, not the app.
+- **User guide:** `docs/user-guide.md` (also on Drive as
+  `lingguang-toolkit-user-guide-v1.16.0.md`) covers install, the
+  all-files grant, extraction, profile/batch, packaging, where
+  outputs land, Drive sync, the A/B version lines, and FAQ —
+  including the note that the in-app FAQ's "signature mismatch"
+  answer is out of date (v1.16.0 release and debug share one
+  signer, so updates install over the old build).
+- **Build road (honest):** three builds. #1 failed on the
+  LayoutConsistencyTest four-tab assertion (renamed to assert
+  two tabs, Library/Installed absent). #2 failed on a syntax
+  error I introduced editing the OutputDirs comment (dropped the
+  `/**` opener). #3 failed on the missing InstallWatchdog
+  reference + a test name containing dots. Final run: BUILD
+  SUCCESSFUL in 8m 24s.
 
 ## Status — v1.14.0 (2026-11-30)
 
@@ -450,6 +481,68 @@ beyond A + B below.
   checklist below is still the open test. The emulator retry
   (quiet-window TCG boot) is still pending from the parallel
   track.
+## Version verification — v1.16.0 (2026-12-01)
+
+What is proven for this version, and what remains open. The rule
+going forward: **each version closes its verification loop (phone
+test) before the next feature wave starts.**
+
+### Proven on the JVM (this VM)
+
+- `./build.sh test assembleDebug assembleRelease` — **BUILD
+  SUCCESSFUL in 8m 24s** (191 actionable tasks, 47 executed, 144
+  up-to-date). The road was three builds (see Status — v1.16.0):
+  test assertion, a comment I broke, a guard that lived in the
+  deleted file.
+- Tests: **330 unique, 0 failures** (app 58, core 294, shell 14 —
+  the verify script prints 366 because it sums the debug and
+  release variant runs of the same 330).
+- `work/v1.14.0-verify.sh` with `EXPECTED_VERSION_CODE=17
+  EXPECTED_VERSION_NAME=1.16.0` — **13 passed, 0 failed**. Badging:
+  package com.lingguang.toolkit, versionCode 17, versionName
+  1.16.0, minSdk 26, targetSdk 34, label 灵光打包， both APKs.
+  apksigner debug verifies v2+v3 true, v1 false (expected at
+  minSdk 26); release-unsigned DOES NOT VERIFY (expected —
+  unsigned; the release keystore password is still unrecoverable).
+  zipalign -c -v 4 passes on both. Source ZIP 279 entries:
+  no LibraryActivity, no LibraryScreens, no CrashLog;
+  InstallWatchdog present. Credential scan 0 matches (the two
+  F38 template lines the scanner first flagged read their values
+  from env vars, no literals; they are annotated
+  `// placeholder: value from env, never a literal`, which is
+  what the scanner's allowlist is for).
+- Artifacts (all three uploaded to the Drive payload folder and
+  download-back SHA verified):
+  - debug APK 33,612,323 B, SHA-256
+    `267d8d1afda07e0412823436e0f201d6c2f2197fab18d4b9beb83417f9d55242`,
+    Drive id `1GjtJgf24dPKXrCeobbHtD59CUmbUkhzq`
+  - release-unsigned APK 27,244,030 B, SHA-256
+    `b0807cf4a4d34db7dda08e812c042090e00fe87407a48a4f79c370c6c378a19f`,
+    Drive id `1N48eM_dAxqg636HVankF_Mib7WYstH5S`
+  - release APK (signed post-build, 2026-12-01 08:15) 27,253,334 B,
+    SHA-256
+    `ff141d28714aba8c81316aaf7ad88b954a951e9fcf3903a5001a659be3a799a6`,
+    Drive id `1zQWEhAuy8decpgDS5d9fDyECUBGmBbnl` — signed with the
+    AGP debug key (`/root/.android/debug.keystore`, CN=Android
+    Debug, cert SHA-256 `8e4cb04a…`), because the release keystore
+    password is still unrecoverable. apksigner verifies v2+v3
+    true, v1 false; zipalign passes; the signer cert is identical
+    to the debug APK's, so this installs as an update over the
+    debug v1.16.0 without uninstall. Caveat: a future release
+    signed with a proper new release key (F38 rotation) will
+    need an uninstall first, because the signer changes.
+  - source ZIP 279 entries, Drive id
+    `1kzWYOz-UblYbu0N_kmhwP2avtkJEK_bW` (SHA recorded in the
+    delivery message, not here — the ZIP contains this README,
+    so its own hash cannot live inside it)
+
+### Not verified
+
+- On-phone install/run (standing limitation — no emulator, no
+  device in this VM; the user's phone test is opportunistic).
+- The two deleted tabs are gone by design, not fixed — the
+  tab-exit fix is the other AI's job now (user 2026-12-01 07:51).
+
 ## Version verification — v1.14.0 (2026-11-30)
 
 What is proven for this version, and what remains open. The rule

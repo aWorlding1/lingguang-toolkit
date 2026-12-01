@@ -8,7 +8,7 @@ import kotlinx.serialization.json.jsonPrimitive
 
 /**
  * Read the _meta.json a bundle carries (written at extraction time).
- * Shared by the app module (MainActivity open-bundle, LibraryActivity)
+ * Shared by the app module (MainActivity open-bundle)
  * and BatchService (package jobs). Returns null when the file is
  * missing or unparseable — the caller decides what to do.
  */

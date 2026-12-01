@@ -142,10 +142,13 @@ class LayoutConsistencyTest {
             "setTitle(\"兼容性提醒\")" !in main)
     }
 
-    @Test fun `compose bottom nav has all four tabs`() {
+    @Test fun `compose bottom nav has two tabs after Library and Installed removed`() {
         val components = uiFile("Components.kt").readText()
-        for (tab in listOf("Home(\"首页\"", "Library(\"素材库\"", "Installed(\"已安装\"", "Sync(\"同步\"")) {
+        for (tab in listOf("Home(\"首页\"", "Sync(\"同步\"")) {
             assertTrue("MainTab is missing $tab", tab in components)
+        }
+        for (tab in listOf("Library(\"素材库\"", "Installed(\"已安装\"")) {
+            assertFalse("MainTab must not contain $tab (removed in v1.16.0)", tab in components)
         }
         assertFalse(
             "menu/bottom_nav.xml must be deleted after wiring (step 6)",

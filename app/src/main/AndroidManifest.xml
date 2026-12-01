@@ -95,10 +95,6 @@
             android:exported="false"
             android:label="批量粘贴" />
         <activity
-            android:name=".LibraryActivity"
-            android:exported="false"
-            android:label="素材库" />
-        <activity
             android:name=".TutorialActivity"
             android:exported="false"
             android:label="入门教程" />
