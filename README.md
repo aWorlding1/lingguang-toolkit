@@ -14,6 +14,29 @@ Lingguang （灵光） flash apps:
 
 No apktool, no aapt, no server: everything runs on the phone.
 
+<div align="center">
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.0-purple.svg)](https://kotlinlang.org/)
+[![Android](https://img.shields.io/badge/Android-7.0%2B-green.svg)](https://developer.android.com/)
+
+</div>
+
+## 版本一览
+
+| 版本 | 状态 | 说明 |
+| --- | --- | --- |
+| **v1.16.0** | 当前 main | 删除素材库 / 已安装双 tab，只剩首页 + 同步；release APK 为 debug key 签名（正式 release key 密码已丢失） |
+| **v1.14.1 干净版** | 功能线基线 | 保留双 tab；仅含 PresetStore 空仓库 guard，**不含** SAF 修复、**不含** CrashLog |
+
+## 已知限制
+
+- 部分二进制文件（模板 APK、启动器图标、gradle-wrapper.jar 等）因 GitHub 推送限制不在仓库里，完整源码包见 Drive；按仓库说明补齐后才能构建。
+- `LibraryActivity.kt` 与 `ui/LibraryScreens.kt` 在 main 上残留，需在 GitHub 网页上删除（v1.16.0 已删 tab，快照推送无法删除文件）。
+- 项目已于 2026-12-01 停止继续开发，本仓库只做归档与展示。
+
+---
+
 ## Status — v1.16.0 (2026-12-01)
 
 **Delete the Library and Installed tabs.** On 2026-12-01 07:41 the
